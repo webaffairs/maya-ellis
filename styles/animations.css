@@ -1,0 +1,58 @@
+/* Keyframes and reduced motion */
+@keyframes marq{to{transform:translateX(-50%)}}@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes iris{0%,100%{transform:scale(1)}50%{transform:scale(.25)}}@keyframes step{to{transform:rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.marquee div{animation:none}}
+/* Final cascade overrides for controls and compact devices. */
+#couple{width:clamp(56px,8vw,110px);opacity:.85}.btn.on{background:var(--olive-deep);border-color:var(--olive-deep)}.btn{white-space:normal}.row2{grid-template-columns:repeat(2,minmax(0,1fr))}.strip-toggle h3{margin:0}.strip-toggle:focus-visible{outline-offset:-5px}.btn:disabled{opacity:.6}.cur{visibility:hidden}.has-cur .cur{visibility:visible}.has-cur input,.has-cur textarea,.has-cur select{cursor:auto}.lb .btn{box-shadow:2px 2px 0 var(--olive)}@media(max-width:760px){.row2{grid-template-columns:1fr}.filters .btn,.lb .btn{padding:.65rem .8rem}.cta input[type=date]{width:100%}.strip .in .btn{padding:.75rem 1rem}}@media(prefers-reduced-motion:reduce){.cur{display:none!important}.has-cur,.has-cur a,.has-cur button{cursor:auto!important}}
+.word{display:inline-block;white-space:nowrap}.note.dragging{cursor:grabbing;filter:brightness(1.07)}.note:focus-visible{outline:3px dashed var(--black);outline-offset:3px}.hero h1{pointer-events:auto}.plate img{background:var(--olive-pale)}.frames figure img{background:var(--olive-deep)}
+
+/* Final QA: page scroll stays native, but its visual track is removed. */
+html{scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
+header.nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:clamp(.6rem,1.5vw,1.5rem)}
+.nav .logo{justify-self:start}
+.nav nav{grid-column:2;justify-self:center}
+.nav ul{align-items:center;gap:clamp(.85rem,2vw,2rem)}
+.nav .nav-cta{grid-column:3;justify-self:end;background:var(--black);color:var(--ivory);border:2px solid var(--black);border-radius:999px;padding:.65rem 1rem;box-shadow:none;white-space:nowrap;font-size:.9rem;line-height:1.15;transition:background .25s,color .25s,transform .25s}
+.nav .nav-cta:hover{background:var(--olive-deep);border-color:var(--olive-deep);color:var(--ivory);transform:translateY(-2px)}
+.nav .nav-cta span{display:inline-block;margin-left:.2em;transition:transform .25s}
+.nav .nav-cta:hover span{transform:translate(2px,-2px)}
+@media(max-width:960px){
+ header.nav{grid-template-columns:minmax(0,1fr) auto auto;gap:.65rem}
+ .nav .logo{font-size:clamp(1.1rem,3vw,1.5rem)}
+ .nav .nav-cta{grid-column:2;grid-row:1;padding:.55rem .75rem;font-size:.8rem}
+ .menu-btn{display:block;grid-column:3;grid-row:1;position:relative;z-index:2;border-radius:999px;font-size:.85rem;padding:.45rem .65rem}
+ .nav nav{grid-column:auto;display:contents}
+ .nav ul{position:absolute;top:calc(100% + .6rem);left:0;right:0;bottom:auto;max-height:calc(100dvh - 6rem);overflow:auto;padding:1.6rem 1rem;gap:1.15rem;background:var(--black);border-radius:24px;visibility:hidden;opacity:0;transform:translateY(-12px) scale(.98);transition:transform .3s,opacity .3s,visibility .3s;align-items:center;justify-content:center;flex-direction:column;font:2rem var(--display);pointer-events:none}
+ .nav ul.open{visibility:visible;opacity:1;transform:none;pointer-events:auto}
+ .nav ul a{color:var(--ivory)}
+ .nav ul a:hover{color:var(--olive-pale)}
+}
+@media(max-width:380px){header.nav{padding:.6rem .7rem;gap:.4rem}.nav .nav-cta{font-size:.72rem;padding:.55rem .55rem}.nav .nav-cta span{display:none}.nav .logo{font-size:1.05rem}.menu-btn{font-size:.8rem;padding:.42rem .55rem}}
+/* Identical opaque curtain at the document boundary. Animation starts before navigation,
+   and arrival state is applied by the inline head bootstrap before the first paint. */
+#tx{display:none;clip-path:none;position:fixed;inset:0;z-index:10000;overflow:hidden;background:var(--olive);color:var(--ivory);pointer-events:none;place-items:center;transform:translateY(0)}
+#tx span,html.route-arrival #tx span{font:clamp(3rem,12vw,10rem) Georgia,serif;color:var(--ivory);line-height:1.1}
+html.route-cover #tx,html.route-arrival #tx{display:grid;pointer-events:auto}
+#tx.enter{animation:maya-cover .68s cubic-bezier(.76,0,.24,1) both}
+#tx.exit{animation:maya-uncover .72s cubic-bezier(.76,0,.24,1) both}
+@keyframes maya-cover{from{transform:translateY(101%)}to{transform:translateY(0)}}
+@keyframes maya-uncover{from{transform:translateY(0)}to{transform:translateY(-101%)}}
+html.route-cover .cur,html.route-arrival .cur,html.intro-pending .cur{visibility:hidden}
+html.route-cover body,html.route-cover body a,html.route-cover body button,html.route-arrival body{cursor:wait!important}
+#pre{display:none}html.intro-pending #pre{display:grid}
+#pre.intro-exit{animation:maya-uncover .7s cubic-bezier(.76,0,.24,1) both}
+body.lightbox-open{overflow:hidden}
+body.lightbox-open .cur{visibility:hidden!important}
+body.lightbox-open dialog,body.lightbox-open dialog *{cursor:auto!important}
+body.lightbox-open dialog button{cursor:pointer!important}
+dialog.lb{max-height:94dvh;overscroll-behavior:contain}
+dialog.lb img{max-height:min(70dvh,calc(94dvh - 9rem))}
+@media(max-width:760px){dialog.lb img{max-height:min(60dvh,calc(94dvh - 12rem))}}
+@media(prefers-reduced-motion:reduce){#tx,#pre{display:none!important}}
+/* Accessible controls and tighter narrow-screen reflow. */
+.nav .nav-cta:focus-visible{outline:3px solid var(--olive-deep);outline-offset:3px}
+.strip-toggle{touch-action:manipulation}
+@media(max-width:960px){.strip{transition:min-height .55s cubic-bezier(.7,0,.2,1)}}
+
+#form{display:block;height:0}#tx{cursor:wait}#pre{cursor:wait}.nav .menu-btn{min-height:40px}.nav .nav-cta{min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:.15rem}.lb .btn{min-height:40px}.has-cur .note{cursor:none}.has-cur .note.dragging{cursor:grabbing}.nav ul:focus-within{overscroll-behavior:contain}
